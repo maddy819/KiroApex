@@ -1,0 +1,7 @@
+--------------------------------------------------------
+--  Constraints for Table TPC_BUNDLE_PROMO_DETAILS
+--------------------------------------------------------
+
+  ALTER TABLE "SBSAPEX"."TPC_BUNDLE_PROMO_DETAILS" ADD CONSTRAINT "PK_TPC_BUNDLE_PROMO_DETAILS" PRIMARY KEY ("PROMO_RULE_ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  TABLESPACE "SBSAX_DATA"  ENABLE;

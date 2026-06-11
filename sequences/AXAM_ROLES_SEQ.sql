@@ -1,0 +1,5 @@
+--------------------------------------------------------
+--  DDL for Sequence AXAM_ROLES_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "SBSAPEX"."AXAM_ROLES_SEQ"  MINVALUE 1 MAXVALUE 999999 INCREMENT BY 1 START WITH 144 CACHE 20 NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;

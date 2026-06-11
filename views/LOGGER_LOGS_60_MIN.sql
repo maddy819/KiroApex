@@ -1,0 +1,13 @@
+--------------------------------------------------------
+--  DDL for View LOGGER_LOGS_60_MIN
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "SBSAPEX"."LOGGER_LOGS_60_MIN" ("ID", "LOGGER_LEVEL", "TEXT", "TIME_STAMP", "SCOPE", "MODULE", "ACTION", "USER_NAME", "CLIENT_IDENTIFIER", "CALL_STACK", "UNIT_NAME", "LINE_NO", "SCN", "EXTRA", "SID", "CLIENT_INFO") AS 
+  select "ID","LOGGER_LEVEL","TEXT","TIME_STAMP","SCOPE","MODULE","ACTION","USER_NAME","CLIENT_IDENTIFIER","CALL_STACK","UNIT_NAME","LINE_NO","SCN","EXTRA","SID","CLIENT_INFO"
+      from logger_logs
+	 where time_stamp > systimestamp - (1/24)
+
+
+;
+  GRANT SELECT ON "SBSAPEX"."LOGGER_LOGS_60_MIN" TO "APEX_240100";
+  GRANT SELECT ON "SBSAPEX"."LOGGER_LOGS_60_MIN" TO "APEX_PUBLIC_USER";

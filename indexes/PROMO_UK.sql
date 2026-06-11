@@ -1,0 +1,8 @@
+--------------------------------------------------------
+--  DDL for Index PROMO_UK
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "SBSAPEX"."PROMO_UK" ON "SBSAPEX"."SHEX_PROMO_DTL" ("VOYAGE_NO", "PROMO_CODE") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE( INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645)
+  TABLESPACE "SBSAX_DATA" ;

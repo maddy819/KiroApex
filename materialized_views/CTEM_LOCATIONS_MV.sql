@@ -1,0 +1,31 @@
+--------------------------------------------------------
+--  DDL for Materialized View CTEM_LOCATIONS_MV
+--------------------------------------------------------
+
+  CREATE MATERIALIZED VIEW "SBSAPEX"."CTEM_LOCATIONS_MV" ("BRAND", "LOCA_TYPE", "LOCATION_ID", "LOCATION_CODE", "LOCATION_NAME", "LOCATION_ADDRESS2", "ALT_PHONE", "SHIP_FLAG", "LOCATION_ACTIVE")
+  SEGMENT CREATION IMMEDIATE
+  ORGANIZATION HEAP PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 
+ NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+  BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "SBSAX_DATA" 
+  BUILD IMMEDIATE
+  USING INDEX 
+  REFRESH COMPLETE ON DEMAND
+  WITH PRIMARY KEY USING DEFAULT LOCAL ROLLBACK SEGMENT
+  USING ENFORCED CONSTRAINTS DISABLE ON QUERY COMPUTATION DISABLE QUERY REWRITE
+  AS select 'PCL' brand,
+       decode(ship_flag,'Y','SHIP',decode(location_id,1,'CORP','WHSE')) loca_type,
+       location_id,
+       location_code,
+       location_name,
+       location_address2,
+       alt_phone,
+       ship_flag,
+       location_active
+  from im_owner.t_location@ctpcl_shp_ax
+where location_active='Y'
+;
+
+   COMMENT ON MATERIALIZED VIEW "SBSAPEX"."CTEM_LOCATIONS_MV"  IS 'snapshot table for snapshot SBSAPEX.CTEM_LOCATIONS_MV';

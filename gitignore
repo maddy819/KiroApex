@@ -1,0 +1,16 @@
+# Oracle export source (raw dump, kept for reference but not needed in repo)
+# Kiro_DB_Export/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Temp/build files
+*.log
+*.tmp
+organize_db.ps1

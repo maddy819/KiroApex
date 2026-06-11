@@ -1,0 +1,30 @@
+--------------------------------------------------------
+--  DDL for Trigger AD_SHEX_PARAM
+--------------------------------------------------------
+
+  CREATE OR REPLACE EDITIONABLE TRIGGER "SBSAPEX"."AD_SHEX_PARAM" 
+  after delete on "SHEX_PARAM"
+  for each row
+
+declare
+  p_type varchar2(1);
+  p_table_desc varchar2(100);
+
+begin
+  select nvl(comments,'System Parameters') into p_table_desc
+    from all_tab_comments
+   where table_name='SHEX_PARAM';
+
+   p_type:='D';
+  /*** 04/06/2015 rnp
+        removed audit log for updates on other shex_param columns
+        only need to track changes on param_name and param_value
+        added the last parameter - can pass any distinctive column value of the row being added/updated.
+  ***/
+  shex_log_audit(p_type,'SHEX_PARAM',p_table_desc,'PARAM_NAME',:OLD.PARAM_NAME,:NEW.PARAM_NAME,:OLD.PARAM_PK,:OLD.PARAM_NAME);
+  shex_log_audit(p_type,'SHEX_PARAM',p_table_desc,'PARAM_VALUE',:OLD.PARAM_VALUE,:NEW.PARAM_VALUE,:OLD.PARAM_PK,:OLD.PARAM_NAME);
+
+end;
+
+/
+ALTER TRIGGER "SBSAPEX"."AD_SHEX_PARAM" ENABLE;

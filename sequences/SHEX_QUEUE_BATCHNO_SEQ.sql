@@ -1,0 +1,5 @@
+--------------------------------------------------------
+--  DDL for Sequence SHEX_QUEUE_BATCHNO_SEQ
+--------------------------------------------------------
+
+   CREATE SEQUENCE  "SBSAPEX"."SHEX_QUEUE_BATCHNO_SEQ"  MINVALUE 1000 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 99867 CACHE 20 NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;

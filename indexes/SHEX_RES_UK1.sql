@@ -1,0 +1,8 @@
+--------------------------------------------------------
+--  DDL for Index SHEX_RES_UK1
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "SBSAPEX"."SHEX_RES_UK1" ON "SBSAPEX"."SHEX_RES" ("APEX_SESSION_ID") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE( INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645)
+  TABLESPACE "SBSAX_DATA" ;
